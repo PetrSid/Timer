@@ -5,8 +5,6 @@
 int main()
 {
     start_timer();
-    
-
-    // gcc main.c timer.c -o timer
-    return 0;
+    // gcc src/main.c src/timer.c -o timer
+    return errorCode;
 }
