@@ -4,7 +4,9 @@
 #include <time.h>
 #include <malloc.h>
 
-//+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+//
+//* ==========================================================================
+//* PREPROCESSOR
+//* ==========================================================================
 #ifdef _WIN32
     #include <Windows.h>
 
@@ -18,21 +20,49 @@
     #include <unistd.h>
 
     void Delay(int ms) {
-        usleep(ms * 1000); // в Linux usleep работает в микросекундах, умножаем на 1000 для миллисекунд
+        usleep(ms * MS_PER_SEC); // в Linux usleep работает в микросекундах, умножаем на 1000 для миллисекунд
     }
     void Clear() {
         printf("\x1b[2J");
         printf("\x1b[1;1H");
     }
 #endif
-//+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+//
+//* ==========================================================================
 
 int errorCode = 0;
 
+int valid_time(int h, int m, int s) {
+    return (s >= 0 && s < 60) && (m >= 0 && m < 60) && (h >= 0 && h < 100);
+}
 
 int menu()
 {
-    int seconds = 50;
+    int seconds = 0;
+
+    int sec  = 0;
+    int min  = 0;
+    int hour = 0;
+
+    printf("Enter a Time: hh:mm:ss\n");
+
+    scanf("%d", &sec);
+    scanf("%d", &min);
+    scanf("%d", &hour);
+
+    while(!valid_time(hour, min, sec))
+    {
+        printf("Error please enter a real Time: hh:mm:ss\n");
+
+        scanf("%d", &sec);
+        scanf("%d", &min);
+        scanf("%d", &hour);
+    }
+
+    // Set Full Time in seconds
+    seconds += sec;
+    seconds += (min * SEC_PER_MIN);
+    seconds += (hour * SEC_PER_HOUR);
+
     return seconds;
 }
 
@@ -40,7 +70,6 @@ void start_timer()
 {
     my_Time* timer = (my_Time*)malloc(sizeof(my_Time));
 
-    // !timer(timer == null) |  timer(timer != null)
     if(!timer)
     {
         // Error 
@@ -71,7 +100,6 @@ void start_timer()
         int time_pass = timer->seconds - sn.now_time;
         show_time(timer, time_pass, line);
 
-        // Windows func
         Delay(5);
     }
     free(timer);
@@ -82,10 +110,10 @@ void show_time(my_Time* mt, int time_pass, char line[])
     // Timer Output
     int rem_time;
 
-    mt->hour = time_pass / PerHour;
-    rem_time = time_pass % PerHour;
-    mt->min  = rem_time  / PerSec;
-    mt->sec  = rem_time  % PerSec;
+    mt->hour = time_pass / SEC_PER_HOUR;
+    rem_time = time_pass % SEC_PER_HOUR;
+    mt->min  = rem_time  / SEC_PER_MIN;
+    mt->sec  = rem_time  % SEC_PER_MIN;
 
     printf("Timer\n"); // Format Time 00:00:00
 
@@ -97,7 +125,7 @@ void show_time(my_Time* mt, int time_pass, char line[])
     // Line-Timer Output
     int length_line = 11;
 
-    int get_index = PERCENT - (float)time_pass / mt->seconds * PERCENT;
+    int get_index = INDEX_PER_PERCENT - (float)time_pass / mt->seconds * INDEX_PER_PERCENT;
 
     int index_line = 0;
     while(index_line < length_line)

@@ -1,9 +1,13 @@
 #ifndef TIMER_H_
 #define TIMER_H_
 
-#define PerHour 3600
-#define PerSec  60
-#define PERCENT 10
+// Time Constants
+#define MS_PER_SEC      1000    // ms per sec
+#define SEC_PER_MIN     60      // seconds per min
+#define SEC_PER_HOUR    3600    // seconds per hour
+
+// Index Scaling
+#define INDEX_PER_PERCENT  10   // 100% time = 10 first EL in array
 
 typedef unsigned char uint8_mt;
 
@@ -23,6 +27,7 @@ struct sn_time {
 extern int errorCode;
 
 int menu();         // Start Menu for Write Time
+int valid_time(int h, int m, int s);
 
 // Cross-Platform features
 void Delay(int ms);
