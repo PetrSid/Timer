@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 #include "timer.h"
 
 int main()

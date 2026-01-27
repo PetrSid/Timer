@@ -11,28 +11,29 @@
     #include <Windows.h>
 
     void Delay(int ms) {
-        Sleep(ms); // в Windows Sleep работает в миллисекундах
+        Sleep(ms);     // In Windows, Sleep operates in milliseconds.
     }
     void Clear() {
-        system("cls");
+        system("cls"); // clear stream output
     }
 #elif defined(__unix__)
     #include <unistd.h>
 
     void Delay(int ms) {
-        usleep(ms * MS_PER_SEC); // в Linux usleep работает в микросекундах, умножаем на 1000 для миллисекунд
+        usleep(ms * MS_PER_SEC); // in Linux usleep works in microseconds, multiply by 1000 for milliseconds
     }
     void Clear() {
-        printf("\x1b[2J");
+        printf("\x1b[2J");       // clear stream output
         printf("\x1b[1;1H");
     }
 #endif
 //* ==========================================================================
 
-int errorCode = 0;
+int errorCode = 0; // initialization of the Error_Code variable
 
 int valid_time(int h, int m, int s) {
-    return (s >= 0 && s < 60) && (m >= 0 && m < 60) && (h >= 0 && h < 100);
+    int resuilt = (s >= 0 && s < 60) && (m >= 0 && m < 60) && (h >= 0 && h < 100); // checking time format
+    return resuilt;
 }
 
 int menu()
@@ -58,7 +59,7 @@ int menu()
         scanf("%d", &hour);
     }
 
-    // Set Full Time in seconds
+    // Set total time in seconds
     seconds += sec;
     seconds += (min * SEC_PER_MIN);
     seconds += (hour * SEC_PER_HOUR);

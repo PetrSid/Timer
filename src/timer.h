@@ -9,6 +9,7 @@
 // Index Scaling
 #define INDEX_PER_PERCENT  10   // 100% time = 10 first EL in array
 
+
 typedef unsigned char uint8_mt;
 
 typedef struct _st_type_ftime {
@@ -24,16 +25,17 @@ struct sn_time {
     long long now_time;
 };
 
-extern int errorCode;
 
-int menu();         // Start Menu for Write Time
-int valid_time(int h, int m, int s);
+extern int errorCode; // Variable Error_Code for return in main 
 
-// Cross-Platform features
-void Delay(int ms);
-void Clear();
 
-void start_timer(); // Start Timer 
+int menu();                                              // Start Menu for Write Time
+int valid_time(int h, int m, int s);                     // Check Format Time
+
+void Delay(int ms);                                      // Cross-Platform features: For delay output stream
+void Clear();                                            // Cross-Platform features: For clear output stream
+void start_timer();                                      // Start Timer Func
 void show_time(my_Time* mt, int time_pass, char line[]); // Show now time
+
 
 #endif //!TIMER_H_
