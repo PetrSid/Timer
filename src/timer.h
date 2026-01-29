@@ -37,5 +37,4 @@ void Clear();                                            // Cross-Platform featu
 void start_timer();                                      // Start Timer Func
 void show_time(my_Time* mt, int time_pass, char line[]); // Show now time
 
-
 #endif //!TIMER_H_

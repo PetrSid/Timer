@@ -14,7 +14,7 @@
         Sleep(ms);     // In Windows, Sleep operates in milliseconds.
     }
     void Clear() {
-        system("cls"); // clear stream output
+        // system("cls"); // clear stream output
     }
 #elif defined(__unix__)
     #include <unistd.h>
@@ -44,19 +44,19 @@ int menu()
     int min  = 0;
     int hour = 0;
 
-    printf("Enter a Time: hh:mm:ss\n");
+    printf("Enter a Time: hh:mm:ss, To exit, press any symbol except numbers\n");
 
-    scanf("%d", &sec);
-    scanf("%d", &min);
     scanf("%d", &hour);
+    scanf("%d", &min);
+    scanf("%d", &sec);
 
     while(!valid_time(hour, min, sec))
     {
         printf("Error please enter a real Time: hh:mm:ss\n");
 
-        scanf("%d", &sec);
-        scanf("%d", &min);
         scanf("%d", &hour);
+        scanf("%d", &min);
+        scanf("%d", &sec);
     }
 
     // Set total time in seconds
